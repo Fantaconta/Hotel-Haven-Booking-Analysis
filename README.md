@@ -57,6 +57,10 @@ The strongest predictors are lead time, special requests, market segment and ave
 
 The app predicts the cancellation risk of a booking and shows the booking patterns and model performance.
 
+This is how the front end of the Streamlit app looks:
+
+![Front end of the Streamlit app](images/streamlit-app.png)
+
 ```bash
 pip install -r requirements.txt
 ```
