@@ -53,12 +53,26 @@ The strongest predictors are lead time, special requests, market segment and ave
 - Use predicted cancellations to guide cautious overbooking.
 - Plan staffing, catering and parking around expected occupancy.
 
+## Streamlit app
+
+The app predicts the cancellation risk of a booking and shows the booking patterns and model performance.
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+streamlit run app.py
+```
+
 ## Repository contents
 
 | File | Description |
 |---|---|
 | `Hotel Bookings-Capstone Project.ipynb` | Analysis and modeling notebook |
 | `booking.csv` | Booking data |
+| `app.py` | Streamlit app |
+| `requirements.txt` | Dependencies for the app |
 | `Python ML Capstone.pdf` | Project brief and data description |
 | `Hotel Bookings - Fanta.pptx` | Presentation of findings and recommendations |
 
