@@ -104,9 +104,17 @@ Response:
 {"risk_score": 0.853, "risk_level": "high", "will_cancel": true}
 ```
 
-This is how the API's documentation page looks:
+### Swagger UI
 
-![API documentation page with an example prediction](images/api-docs.png)
+This is how the API looks in Swagger UI, at `/docs`.
+
+**Overview:** the two endpoints and the data models.
+
+![Swagger UI overview](images/api-swagger-overview.png)
+
+**Example prediction:** a request to `/predict` and its response.
+
+![Swagger UI example prediction](images/api-docs.png)
 
 ## Repository contents
 
