@@ -61,6 +61,14 @@ This is how the front end of the Streamlit app looks:
 
 ![Front end of the Streamlit app](images/streamlit-app.png)
 
+**Insights tab:** booking patterns and monthly trends.
+
+![Insights tab](images/insights-tab.png)
+
+**Model performance tab:** how the alert threshold changes the results.
+
+![Model performance tab](images/performance-tab.png)
+
 ```bash
 pip install -r requirements.txt
 ```
