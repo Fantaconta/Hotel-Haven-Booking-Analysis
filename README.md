@@ -20,37 +20,37 @@ Hotel Haven is a luxury hotel chain with multiple locations, offering a range of
 
 ## Approach
 
-1. **Cleaning:** checked for duplicates and dropped 37 rows with invalid reservation dates.
-2. **Exploration:** looked at booking status, market segments, room types, guest numbers, monthly volume, price trends and correlations.
-3. **Preprocessing:** outlier clipping (IQR), label encoding and standard scaling.
-4. **Class balancing:** SMOTE.
-5. **Modeling:** an 80/20 stratified split, a comparison of eight classifiers, and a grid search on the Random Forest.
+1. **Cleaning:** dropped 37 rows dated 29 February 2018, a date that did not exist.
+2. **Exploration:** cancellation rates by lead time, market segment, special requests and guest type, plus monthly volume and price trends.
+3. **Split first:** 80% for training, 20% held back for testing.
+4. **Pipeline:** one-hot encoding, scaling and SMOTE, fitted on training data only.
+5. **Modeling:** eight classifiers compared by 5-fold cross-validation, then a grid search on the Random Forest.
 
 ## Results
 
-| Model | Accuracy |
-|---|---|
-| **Random Forest (tuned)** | **90%** |
-| XGBoost | 88% |
-| Decision Tree | 87% |
-| k-Nearest Neighbors | 86% |
-| Gradient Boosting | 82% |
-| Support Vector Machine | 80% |
-| AdaBoost | 78% |
-| Logistic Regression | 77% |
+The tuned Random Forest on 7,250 unseen bookings:
 
-The tuned Random Forest reached a ROC AUC of 0.97. In the encoded target, `0` means cancelled and `1` means not cancelled.
+| Test | Accuracy | Precision | Recall | ROC AUC |
+|---|---|---|---|---|
+| Random split | 89.4% | 83% | 85% | 0.95 |
+| Grouped split (identical bookings kept together) | 87% | 81% | 79% | 0.93 |
+| Time-based split (predict later bookings) | 83% | 80% | 68% | 0.90 |
+
+Precision and recall refer to cancelled bookings, encoded as `1`.
+
+The strongest predictors are lead time, special requests, market segment and average price. Cancellation rises from 9% for bookings made 0-7 days ahead to 74% for those made more than 180 days ahead.
 
 ## Limitations
 
-- SMOTE and scaling were applied before the train/test split, so the scores above are likely higher than what the model would achieve on new bookings.
-- The saved outputs come from cells run out of order. Running the notebook from top to bottom may give different results, because outlier clipping reduces several columns to a single value.
+- On bookings later than the training data, the model catches fewer cancellations, so it should be retrained regularly.
+- The data has almost no bookings before July 2017, so seasonal patterns rest on about 18 months.
+- Feature importance shows association, not cause.
 
 ## Recommendations
 
-- Score new bookings within 24 hours and flag those with a high cancellation risk.
-- Offer tailored incentives to high-risk bookings ahead of arrival.
-- Use predicted cancellations to guide overbooking and pricing.
+- Score new bookings and flag those with a predicted risk of 70% or higher.
+- Trial reminders, re-confirmation or deposits for long-lead bookings, and test incentives against a control group.
+- Use predicted cancellations to guide cautious overbooking.
 - Plan staffing, catering and parking around expected occupancy.
 
 ## Repository contents
@@ -70,13 +70,7 @@ Install the dependencies:
 pip install numpy pandas matplotlib seaborn scikit-learn imbalanced-learn xgboost jupyter
 ```
 
-In the notebook, change the data-loading line to use the local file:
-
-```python
-data = pd.read_csv("booking.csv")
-```
-
-Then start Jupyter and open the notebook:
+Then start Jupyter, open the notebook and run all cells:
 
 ```bash
 jupyter notebook
