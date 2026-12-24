@@ -77,6 +77,37 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+## API
+
+A FastAPI service serves the same model as the Streamlit app.
+
+```bash
+uvicorn api:app --reload
+```
+
+Then open http://127.0.0.1:8000/docs to try it in the browser.
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/health` | Check that the service is running |
+| `POST` | `/predict` | Get the cancellation risk of a booking |
+
+Example request (fields you leave out take default values):
+
+```bash
+curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -d '{"lead_time": 60, "market_segment": "Online", "special_requests": 0}'
+```
+
+Response:
+
+```json
+{"risk_score": 0.853, "risk_level": "high", "will_cancel": true}
+```
+
+This is how the API's documentation page looks:
+
+![API documentation page with an example prediction](images/api-docs.png)
+
 ## Repository contents
 
 | File | Description |
@@ -84,7 +115,9 @@ streamlit run app.py
 | `Hotel Bookings-Capstone Project.ipynb` | Analysis and modeling notebook |
 | `booking.csv` | Booking data |
 | `app.py` | Streamlit app |
-| `requirements.txt` | Dependencies for the app |
+| `api.py` | FastAPI service |
+| `model.py` | Data loading and training shared by the app and the API |
+| `requirements.txt` | Dependencies for the app and the API |
 | `Python ML Capstone.pdf` | Project brief and data description |
 | `Hotel Bookings - Fanta.pptx` | Presentation of findings and recommendations |
 
